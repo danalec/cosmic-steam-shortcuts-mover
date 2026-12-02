@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cosmic-steam-shortcuts-mover"
+version = "1.0.0"
+description = "Move automaticamente os atalhos de jogos da Steam para uma pasta do COSMIC Launcher"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "danalec" }]
+keywords = ["cosmic", "steam", "desktop-entry", "launcher", "linux"]
+classifiers = [
+    "Environment :: X11 Applications",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Utilities",
+]
+
+[project.scripts]
+cosmic-steam-shortcuts-mover = "cosmic_steam_shortcuts_mover.cli:main"
+cosmic-steam-shortcuts-mover-watch = "cosmic_steam_shortcuts_mover.watch:main"
+cosmic-steam-shortcuts-fixer = "cosmic_steam_shortcuts_mover.fixer:main"
+
+[tool.setuptools]
+packages = ["cosmic_steam_shortcuts_mover"]

@@ -1,0 +1,16 @@
+[Unit]
+Description=Adiciona automaticamente novos jogos Steam à pasta Games do COSMIC Launcher
+After=graphical-session.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/dev/cosmic-steam-shortcuts-mover
+ExecStart=/usr/bin/python3 -m cosmic_steam_shortcuts_mover.watch --interval 10
+Restart=on-failure
+RestartSec=5
+
+# Alternativa com o comando instalado via `pip install --user -e .`:
+# ExecStart=%h/.local/bin/cosmic-steam-shortcuts-mover-watch --interval 10
+
+[Install]
+WantedBy=default.target
